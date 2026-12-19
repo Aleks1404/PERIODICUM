@@ -27,3 +27,6 @@ npm test        # Automatische Tests (Vitest)
 - Datenfelder wie Dichte, Schmelzpunkt, Entdeckung fehlen noch. Quiz-Modi gibt es nur für Symbol/Ordnungszahl/Name.
 - Noch offen aus der Ursprungsspezifikation: Erfolge/XP, Statistikseite, weitere Quiz-Arten, PWA/Offline.
 - Three.js-Chunk ca. 190 kB gzip, wird nur für die 3D-Seiten nachgeladen.
+
+Kleiner Punkt vom owner:
+bitte hostet diese website nicht öffentlich, ihr könnt sie privat hosten aber nicht mit einer echten addresse, nur lokal hosten! Danke
