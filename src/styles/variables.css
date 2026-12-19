@@ -1,0 +1,23 @@
+:root {
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, monospace;
+  --ease: cubic-bezier(.22, 1, .36, 1);
+  --r-s: 12px; --r-m: 20px; --r-l: 28px;
+  --safe-b: env(safe-area-inset-bottom, 0px); --safe-t: env(safe-area-inset-top, 0px);
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #060607; --fg: #f5f5f7; --fg-rgb: 245 245 247; --fg-2: rgb(245 245 247 / .64); --fg-3: rgb(245 245 247 / .4);
+  --line: rgb(255 255 255 / .12); --shadow: rgb(0 0 0 / .55); --solid: #19191b;
+  --glass-hi: rgb(38 38 42 / .34); --glass-lo: rgb(12 12 14 / .30);
+  --edge: rgb(255 255 255 / .10); --spec: rgb(255 255 255 / .12); --spark: rgb(255 255 255 / .07);
+  --amb-1: rgb(255 255 255 / .13); --amb-2: rgb(150 150 160 / .14); --grid: rgb(255 255 255 / .05);
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #dcdcde; --fg: #0b0b0c; --fg-rgb: 11 11 12; --fg-2: rgb(11 11 12 / .66); --fg-3: rgb(11 11 12 / .42);
+  --line: rgb(0 0 0 / .12); --shadow: rgb(0 0 0 / .2); --solid: #ececee;
+  --glass-hi: rgb(255 255 255 / .22); --glass-lo: rgb(235 235 238 / .14);
+  --edge: rgb(0 0 0 / .08); --spec: rgb(255 255 255 / .55); --spark: rgb(255 255 255 / .22);
+  --amb-1: rgb(0 0 0 / .13); --amb-2: rgb(0 0 0 / .09); --grid: rgb(0 0 0 / .06);
+}

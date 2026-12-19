@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="de" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="description" content="PERIODICUM – Das Periodensystem verstehen. Element für Element." />
+  <link rel="icon" type="image/svg+xml" href="/favicon/favicon.svg" />
+  <title>PERIODICUM</title>
+  <script>
+    try {
+      const s = JSON.parse(localStorage.getItem('periodicum:settings') || '{}');
+      const t = s.theme || 'system';
+      document.documentElement.dataset.theme = t === 'system' ? (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark') : t;
+    } catch {}
+  </script>
+</head>
+<body>
+  <div class="ambient" aria-hidden="true"></div>
+  <div id="app">
+    <a class="skip-link" href="#main">Zum Inhalt springen</a>
+    <header id="nav-root"></header>
+    <main id="main" tabindex="-1"></main>
+  </div>
+  <div id="toasts" class="toasts" role="status" aria-live="polite"></div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

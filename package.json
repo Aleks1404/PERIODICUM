@@ -1,0 +1,29 @@
+{
+  "name": "periodicum",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "PERIODICUM – Monochrome Chemie-Lernplattform mit Liquid-Glass-Design",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "jsdom": "^31.3.0",
+    "vite": "^8.4.4",
+    "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "three": "^0.187.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Aleks1404/PERIODICUM.git"
+  },
+  "homepage": "https://github.com/Aleks1404/PERIODICUM",
+  "bugs": {
+    "url": "https://github.com/Aleks1404/PERIODICUM/issues"
+  }
+}
