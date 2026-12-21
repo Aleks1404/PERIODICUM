@@ -5,7 +5,8 @@ import './styles/pages.css';
 import './styles/academy.css';
 import './styles/explorer.css';
 import './styles/apple-polish.css';
-import { attach } from '@surdeddd/liquidglass';
+import './styles/liquid-glass.css';
+import { createLiquidGlass } from './glass/engine.js';
 import { apply } from './services/settings.js';
 import { register, start } from './app/router.js';
 import { mountNav } from './components/navigation/nav.js';
@@ -23,38 +24,25 @@ register('entdecken',lazy('Entdecken',()=>import('./pages/explorer/index.js')));
 register('einstellungen',settingsPage);
 register('studio',lazy('Study Studio',()=>import('./pages/studio/index.js')));
 const navRoot=document.getElementById('nav-root');const nav=mountNav(navRoot);start(document.getElementById('main'),path=>nav.setActive(path));
-// Adaptive live-DOM Liquid Glass. Each surface selects the best backend supported by the browser.
-const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const liquidGlassHandles=[];
-const mountLiquidGlass=()=>{
-  const material={
-    preset:'clear',
-    ior:1.5,
-    refraction:0.62,
-    dispersion:0.22,
-    blur:2.2,
-    saturation:1.35,
-    brightness:1.04,
-    tint:'#ffffff',
-    tintOpacity:0.105,
-    frost:0.045,
-    bevelDepth:0.64,
-    bevelWidth:'auto',
-    specular:0.86,
-    shadow:0.34,
-    adaptive:true,
-    physics:reducedMotion?false:{press:true,hover:true,wobble:0.46}
-  };
-  for(const element of [navRoot.querySelector('.nav'),navRoot.querySelector('.nav-wallet-float')]){
-    if(!element)continue;
-    const glass=attach(element,{...material,radius:'auto'});
-    glass.on('backendchange',backend=>{element.dataset.glassBackend=backend});
-    glass.on('degrade',backend=>{element.dataset.glassDegraded=backend});
-    liquidGlassHandles.push(glass);
+
+// PERIODICUM's own optical engine: live compositor refraction, no frosted-glass preset.
+const glassInstances=new Map();
+const mountGlass=()=>{
+  const surfaces=[navRoot.querySelector('.nav'),navRoot.querySelector('.nav-wallet-float')].filter(Boolean);
+  for(const element of surfaces){
+    if(glassInstances.has(element))continue;
+    glassInstances.set(element,createLiquidGlass(element,{ior:1.48,depth:18,bezel:24,dispersion:.16,cornerRadius:'auto'}));
   }
-  document.documentElement.dataset.liquidGlass=liquidGlassHandles.length?'active':'unavailable';
+  const active=navRoot.querySelector('.nav-link[aria-current="page"]');
+  for(const [element,instance] of glassInstances){
+    if(element.matches('.nav-link')&&element!==active){instance.destroy();glassInstances.delete(element)}
+  }
+  if(active&&!glassInstances.has(active))glassInstances.set(active,createLiquidGlass(active,{ior:1.46,depth:11,bezel:15,dispersion:.08,cornerRadius:'auto',subtle:true}));
+  document.documentElement.dataset.liquidGlass=[...glassInstances.values()].some(x=>x.backend==='svg-live')?'refractive':'clear-fallback';
 };
-requestAnimationFrame(mountLiquidGlass);
+requestAnimationFrame(mountGlass);
+const navObserver=new MutationObserver(()=>requestAnimationFrame(mountGlass));
+navObserver.observe(navRoot,{subtree:true,attributes:true,attributeFilter:['aria-current','class','style']});
 let raf=0;document.addEventListener('pointermove',e=>{if(raf)return;raf=requestAnimationFrame(()=>{raf=0;const g=e.target.closest?.('.glass');if(!g)return;const r=g.getBoundingClientRect();g.style.setProperty('--mx',`${e.clientX-r.left}px`);g.style.setProperty('--my',`${e.clientY-r.top}px`)})},{passive:true});
 document.addEventListener('pointerdown',e=>e.target.closest?.('.glass[data-glass~="interactive"]')?.classList.add('pressed'));addEventListener('pointerup',()=>document.querySelectorAll('.glass.pressed').forEach(n=>n.classList.remove('pressed')));
 if('serviceWorker'in navigator&&location.protocol!=='file:')addEventListener('load',()=>navigator.serviceWorker.register(import.meta.env.BASE_URL+'sw.js').catch(()=>{}));
