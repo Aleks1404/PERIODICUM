@@ -95,8 +95,8 @@ export function createLiquidGlass(element,options={}){
       element.style.backdropFilter=`url("#${id}")`;
       element.style.webkitBackdropFilter=`url("#${id}")`;
     };
-    const schedule=()=>{clearTimeout(timer);timer=setTimeout(render,80)};
-    observer=new ResizeObserver(schedule);observer.observe(element);window.addEventListener('resize',schedule,{passive:true});render();
+    scheduleResize=()=>{clearTimeout(timer);timer=setTimeout(render,80)};
+    observer=new ResizeObserver(scheduleResize);observer.observe(element);window.addEventListener('resize',scheduleResize,{passive:true});render();
   }else{
     // Never fake refraction with blur: unsupported compositors receive clear,
     // lightly tinted glass and a crisp optical rim instead.
