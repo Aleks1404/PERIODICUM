@@ -38,11 +38,20 @@ function makeDisplacementMap(width,height,radius,bezel,depth,ior,dispersion,filt
     else if(Math.abs(x)/halfW>Math.abs(y)/halfH){normalX=Math.sign(x);normalY=0}
     else{normalX=0;normalY=Math.sign(y)}
     // The dome is optically flat in the centre; refraction concentrates at its rim.
-    const bend=edge*depth*refractivePower;
+    const slope=edge*1.65;
+    const normalZ=1/Math.sqrt(1+slope*slope);
+    const surfaceX=normalX*slope*normalZ,surfaceY=normalY*slope*normalZ;
+    const eta=1/ior,cosIncident=normalZ;
+    const discriminant=Math.max(0,1-eta*eta*(1-cosIncident*cosIncident));
+    const refractFactor=eta*cosIncident-Math.sqrt(discriminant);
+    const rayX=refractFactor*surfaceX,rayY=refractFactor*surfaceY;
+    const rayZ=-eta+refractFactor*normalZ;
+    const travel=Math.max(.15,-rayZ);
+    const shiftX=depth*rayX/travel,shiftY=depth*rayY/travel;
     const index=(py*size+px)*4;
-    data[index]=clamp(128+normalX*bend*2.15*127/(filterScale/2),0,255);
-    data[index+1]=clamp(128+normalY*bend*2.15*127/(filterScale/2),0,255);
-    data[index+2]=clamp(128+(normalX-normalY)*bend*dispersion*127/(filterScale/2),0,255);
+    data[index]=clamp(128+shiftX*127/(filterScale/2),0,255);
+    data[index+1]=clamp(128+shiftY*127/(filterScale/2),0,255);
+    data[index+2]=128;
     data[index+3]=255;
   }
   ctx.putImageData(image,0,0);
@@ -55,9 +64,14 @@ function createFilter(dataUrl,id,scale){
   const defs=document.createElementNS(ns,'defs'),filter=document.createElementNS(ns,'filter');
   filter.id=id;filter.setAttribute('x','-12%');filter.setAttribute('y','-12%');filter.setAttribute('width','124%');filter.setAttribute('height','124%');filter.setAttribute('color-interpolation-filters','sRGB');
   const map=document.createElementNS(ns,'feImage');map.setAttribute('href',dataUrl);map.setAttributeNS('http://www.w3.org/1999/xlink','xlink:href',dataUrl);map.setAttribute('x','0');map.setAttribute('y','0');map.setAttribute('width','100%');map.setAttribute('height','100%');map.setAttribute('preserveAspectRatio','none');map.setAttribute('result','lens-map');
-  const refract=document.createElementNS(ns,'feDisplacementMap');refract.setAttribute('in','SourceGraphic');refract.setAttribute('in2','lens-map');refract.setAttribute('scale',String(scale));refract.setAttribute('xChannelSelector','R');refract.setAttribute('yChannelSelector','G');refract.setAttribute('result','refracted');
-  const color=document.createElementNS(ns,'feColorMatrix');color.setAttribute('in','refracted');color.setAttribute('type','saturate');color.setAttribute('values','1.22');
-  filter.append(map,refract,color);defs.append(filter);svg.append(defs);document.body.append(svg);
+  const makeDisplacement=(suffix,factor)=>{const node=document.createElementNS(ns,'feDisplacementMap');node.setAttribute('in','SourceGraphic');node.setAttribute('in2','lens-map');node.setAttribute('scale',String(scale*factor));node.setAttribute('xChannelSelector','R');node.setAttribute('yChannelSelector','G');node.setAttribute('result',suffix+'-shift');return node};
+  const isolate=(suffix,channel)=>{const matrix=document.createElementNS(ns,'feColorMatrix');matrix.setAttribute('in',suffix+'-shift');matrix.setAttribute('type','matrix');const rows={r:'1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0',g:'0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0',b:'0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0'};matrix.setAttribute('values',rows[channel]);matrix.setAttribute('result',suffix+'-channel');return matrix};
+  const red=makeDisplacement('red',1+dispersion),green=makeDisplacement('green',1),blue=makeDisplacement('blue',1-dispersion);
+  const redOnly=isolate('red','r'),greenOnly=isolate('green','g'),blueOnly=isolate('blue','b');
+  const blendRG=document.createElementNS(ns,'feBlend');blendRG.setAttribute('in','red-channel');blendRG.setAttribute('in2','green-channel');blendRG.setAttribute('mode','screen');blendRG.setAttribute('result','rg');
+  const blendRGB=document.createElementNS(ns,'feBlend');blendRGB.setAttribute('in','rg');blendRGB.setAttribute('in2','blue-channel');blendRGB.setAttribute('mode','screen');blendRGB.setAttribute('result','refracted');
+  const color=document.createElementNS(ns,'feColorMatrix');color.setAttribute('in','refracted');color.setAttribute('type','saturate');color.setAttribute('values','1.18');
+  filter.append(map,red,green,blue,redOnly,greenOnly,blueOnly,blendRG,blendRGB,color);defs.append(filter);svg.append(defs);document.body.append(svg);
   return{svg,filter,map,refract};
 }
 export function createLiquidGlass(element,options={}){
