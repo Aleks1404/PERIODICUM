@@ -16,7 +16,7 @@ function roundedBoxDistance(x,y,hx,hy,r){
   const qx=Math.abs(x)-hx+r,qy=Math.abs(y)-hy+r;
   return Math.hypot(Math.max(qx,0),Math.max(qy,0))+Math.min(Math.max(qx,qy),0)-r;
 }
-function makeDisplacementMap(width,height,radius,bezel,depth,ior,dispersion){
+function makeDisplacementMap(width,height,radius,bezel,depth,ior,dispersion,filterScale){
   const canvas=document.createElement('canvas'),size=256;
   canvas.width=size;canvas.height=size;
   const ctx=canvas.getContext('2d',{willReadFrequently:true});
@@ -40,9 +40,9 @@ function makeDisplacementMap(width,height,radius,bezel,depth,ior,dispersion){
     // The dome is optically flat in the centre; refraction concentrates at its rim.
     const bend=edge*depth*refractivePower;
     const index=(py*size+px)*4;
-    data[index]=clamp(128+normalX*bend*2.15,0,255);
-    data[index+1]=clamp(128+normalY*bend*2.15,0,255);
-    data[index+2]=clamp(128+(normalX-normalY)*bend*dispersion,0,255);
+    data[index]=clamp(128+normalX*bend*2.15*127/(filterScale/2),0,255);
+    data[index+1]=clamp(128+normalY*bend*2.15*127/(filterScale/2),0,255);
+    data[index+2]=clamp(128+(normalX-normalY)*bend*dispersion*127/(filterScale/2),0,255);
     data[index+3]=255;
   }
   ctx.putImageData(image,0,0);
@@ -65,7 +65,7 @@ export function createLiquidGlass(element,options={}){
   const previous={position:element.style.position,backdrop:element.style.backdropFilter,webkit:element.style.webkitBackdropFilter};
   const subtle=!!options.subtle;
   const engine=chromiumBackdrop()?'svg-live':'clear-fallback';
-  const handle={backend:engine,destroy(){observer.disconnect();window.removeEventListener('resize',schedule);svg?.remove();element.classList.remove('pg-liquid-glass');element.style.backdropFilter=previous.backdrop;element.style.webkitBackdropFilter=previous.webkit;element.style.removeProperty('--pg-glass-id');}};
+  const handle={backend:engine,destroy(){observer.disconnect();window.removeEventListener('resize',schedule);svg?.svg.remove();element.classList.remove('pg-liquid-glass');element.style.backdropFilter=previous.backdrop;element.style.webkitBackdropFilter=previous.webkit;element.style.removeProperty('--pg-glass-id');}};
   let svg=null,observer=null,timer=0;
   element.classList.add('pg-liquid-glass');
   element.dataset.glassEngine=engine;
@@ -75,8 +75,8 @@ export function createLiquidGlass(element,options={}){
       const rect=element.getBoundingClientRect();
       if(rect.width<2||rect.height<2)return;
       const radius=options.cornerRadius==='auto'?parseFloat(getComputedStyle(element).borderTopLeftRadius)||20:options.cornerRadius;
-      const data=makeDisplacementMap(rect.width,rect.height,radius,options.bezel??22,options.depth??16,options.ior??1.48,options.dispersion??.12);
-      if(!svg)svg=createFilter(data,id,subtle?22:38);
+      const filterScale=subtle?22:38;\n      const data=makeDisplacementMap(rect.width,rect.height,radius,options.bezel??22,options.depth??16,options.ior??1.48,options.dispersion??.12,filterScale);
+      if(!svg)svg=createFilter(data,id,filterScale);
       else svg.map.setAttribute('href',data),svg.map.setAttributeNS('http://www.w3.org/1999/xlink','xlink:href',data);
       element.style.backdropFilter=`url("#${id}")`;
       element.style.webkitBackdropFilter=`url("#${id}")`;
