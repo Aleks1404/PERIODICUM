@@ -33,7 +33,7 @@ export const ACHIEVEMENTS = [
 export function awardXP(amount,reason='Lernen',meta={}) {
   const s=getRewards();touch(s);s.xp+=Math.max(0,Math.round(amount));
   if(meta.type==='quiz'){s.totalQuizzes++;s.correct+=meta.correct||0;s.daily.quizzes++;s.daily.correct+=meta.correct||0;}
-  if(meta.type==='lesson'){s.lessons++;s.daily.lessons++;}
+  if(meta.type==='lesson'){s.lessons++;s.daily.lessons++;if(meta.key)s.completedLessons=[...(s.completedLessons||[]),meta.key];}
   const unlocked=ACHIEVEMENTS.filter(a=>a.test(s)&&!(s.badges||[]).includes(a.id));
   s.badges=[...(s.badges||[]),...unlocked.map(a=>a.id)];
   const bonuses=[];
@@ -47,4 +47,4 @@ export function recordResult(modeId,s) {
   awardXP(15+s.score*2+(s.answered>0&&s.score===s.answered?10:0),'Quiz',{type:'quiz',correct:s.score});
   return m;
 }
-export function recordLessonCompletion() { return awardXP(40,'Lektion',{type:'lesson'}); }
+export function recordLessonCompletion(key) { const state=getRewards();if(key&&(state.completedLessons||[]).includes(key))return {state,unlocked:[],bonus:0,reason:'Bereits abgeschlossen'};return awardXP(40,'Lektion',{type:'lesson',key}); }
