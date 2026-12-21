@@ -22,7 +22,7 @@ function makeDisplacementMap(width,height,radius,bezel,depth,ior,dispersion,filt
   const ctx=canvas.getContext('2d',{willReadFrequently:true});
   const image=ctx.createImageData(size,size),data=image.data;
   const sx=width/size,sy=height/size,halfW=width/2,halfH=height/2;
-  const r=typeof radius==='number'?radius:Math.min(width,height)*.28;
+  const r=clamp(typeof radius==='number'?radius:Math.min(width,height)*.28,0,Math.min(width,height)/2);
   const band=Math.max(5,Math.min(bezel,Math.min(width,height)*.22));
   const refractivePower=(ior-1)/ior;
   for(let py=0;py<size;py++)for(let px=0;px<size;px++){
@@ -65,8 +65,8 @@ export function createLiquidGlass(element,options={}){
   const previous={position:element.style.position,backdrop:element.style.backdropFilter,webkit:element.style.webkitBackdropFilter};
   const subtle=!!options.subtle;
   const engine=chromiumBackdrop()?'svg-live':'clear-fallback';
-  const handle={backend:engine,destroy(){observer.disconnect();window.removeEventListener('resize',schedule);svg?.svg.remove();element.classList.remove('pg-liquid-glass');element.style.backdropFilter=previous.backdrop;element.style.webkitBackdropFilter=previous.webkit;element.style.removeProperty('--pg-glass-id');}};
-  let svg=null,observer=null,timer=0;
+  const handle={backend:engine,destroy(){observer?.disconnect();if(scheduleResize)window.removeEventListener('resize',scheduleResize);clearTimeout(timer);svg?.svg.remove();element.classList.remove('pg-liquid-glass');element.style.backdropFilter=previous.backdrop;element.style.webkitBackdropFilter=previous.webkit;element.style.removeProperty('--pg-glass-id');}};
+  let svg=null,observer=null,timer=0,scheduleResize=null;
   element.classList.add('pg-liquid-glass');
   element.dataset.glassEngine=engine;
   element.style.setProperty('--pg-glass-id',id);
