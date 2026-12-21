@@ -54,7 +54,7 @@ main { width: min(100% - 2rem, 1180px); margin: 0 auto; padding: 6.5rem 0 8rem; 
 @media (max-width: 720px) {
   .nav { top: auto; bottom: calc(.75rem + var(--safe-b)); width: calc(100vw - 1.5rem); justify-content: center; }
   .nav-brand { display: none; }
-  .nav-links { width: 100%; justify-content: space-around; }
+  .nav-links { width: 100%; justify-content: flex-start; }
   .nav-link { flex-direction: column; gap: .15rem; padding: .5rem .6rem; font-size: .68rem; flex: 1; justify-content: center; }
   main { padding-top: 2rem; }
 }
