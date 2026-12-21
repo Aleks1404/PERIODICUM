@@ -2,7 +2,9 @@
   --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Helvetica Neue", Arial, sans-serif;
   --mono: ui-monospace, "SF Mono", Menlo, monospace;
   --ease: cubic-bezier(.22, 1, .36, 1);
-  --r-s: 12px; --r-m: 20px; --r-l: 28px;
+  /* One consistent Apple-inspired corner radius across the entire interface */
+  --radius: 22px;
+  --r-s: var(--radius); --r-m: var(--radius); --r-l: var(--radius);
   --safe-b: env(safe-area-inset-bottom, 0px); --safe-t: env(safe-area-inset-top, 0px);
 }
 :root[data-theme="dark"] {
