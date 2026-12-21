@@ -8,7 +8,7 @@ export function getRewards() {
   if (!state.daily || state.daily.date !== today()) state.daily = {date:today(),quizzes:0,correct:0,lessons:0,claimed:[]};
   return {...blank(),...state,daily:{...blank().daily,...state.daily}};
 }
-function save(state) { storage.set('rewards',state); return state; }
+function save(state) { storage.set('rewards',state); if(typeof window!=='undefined')window.dispatchEvent(new CustomEvent('periodicum:rewards-updated',{detail:{coins:state.coins}})); return state; }
 function touch(state) {
   const d=today();
   if(state.lastActive!==d){
