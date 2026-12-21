@@ -16,7 +16,8 @@
     "vitest": "^5.1.2"
   },
   "dependencies": {
-    "three": "^0.187.0"
+    "three": "^0.187.0",
+    "@surdeddd/liquidglass": "0.10.0"
   },
   "repository": {
     "type": "git",
