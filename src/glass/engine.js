@@ -16,7 +16,7 @@ function roundedBoxDistance(x,y,hx,hy,r){
   const qx=Math.abs(x)-hx+r,qy=Math.abs(y)-hy+r;
   return Math.hypot(Math.max(qx,0),Math.max(qy,0))+Math.min(Math.max(qx,qy),0)-r;
 }
-function makeDisplacementMap(width,height,radius,bezel,depth,ior,dispersion,filterScale){
+function makeDisplacementMap(width,height,radius,bezel,depth,ior,filterScale){
   const canvas=document.createElement('canvas'),size=256;
   canvas.width=size;canvas.height=size;
   const ctx=canvas.getContext('2d',{willReadFrequently:true});
@@ -24,7 +24,6 @@ function makeDisplacementMap(width,height,radius,bezel,depth,ior,dispersion,filt
   const sx=width/size,sy=height/size,halfW=width/2,halfH=height/2;
   const r=clamp(typeof radius==='number'?radius:Math.min(width,height)*.28,0,Math.min(width,height)/2);
   const band=Math.max(5,Math.min(bezel,Math.min(width,height)*.22));
-  const refractivePower=(ior-1)/ior;
   for(let py=0;py<size;py++)for(let px=0;px<size;px++){
     const x=(px+.5)*sx-halfW,y=(py+.5)*sy-halfH;
     const d=roundedBoxDistance(x,y,halfW,halfH,r);
@@ -57,7 +56,7 @@ function makeDisplacementMap(width,height,radius,bezel,depth,ior,dispersion,filt
   ctx.putImageData(image,0,0);
   return canvas.toDataURL('image/png');
 }
-function createFilter(dataUrl,id,scale){
+function createFilter(dataUrl,id,scale,dispersion){
   const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');
   svg.setAttribute('aria-hidden','true');svg.setAttribute('width','0');svg.setAttribute('height','0');
   svg.style.cssText='position:absolute;width:0;height:0;overflow:hidden;pointer-events:none';
@@ -72,7 +71,7 @@ function createFilter(dataUrl,id,scale){
   const blendRGB=document.createElementNS(ns,'feBlend');blendRGB.setAttribute('in','rg');blendRGB.setAttribute('in2','blue-channel');blendRGB.setAttribute('mode','screen');blendRGB.setAttribute('result','refracted');
   const color=document.createElementNS(ns,'feColorMatrix');color.setAttribute('in','refracted');color.setAttribute('type','saturate');color.setAttribute('values','1.18');
   filter.append(map,red,green,blue,redOnly,greenOnly,blueOnly,blendRG,blendRGB,color);defs.append(filter);svg.append(defs);document.body.append(svg);
-  return{svg,filter,map,refract};
+  return{svg,filter,map};
 }
 export function createLiquidGlass(element,options={}){
   const id=`periodicum-glass-${++sequence}`;
@@ -90,8 +89,8 @@ export function createLiquidGlass(element,options={}){
       if(rect.width<2||rect.height<2)return;
       const radius=options.cornerRadius==='auto'?parseFloat(getComputedStyle(element).borderTopLeftRadius)||20:options.cornerRadius;
       const filterScale=subtle?22:38;
-      const data=makeDisplacementMap(rect.width,rect.height,radius,options.bezel??22,options.depth??16,options.ior??1.48,options.dispersion??.12,filterScale);
-      if(!svg)svg=createFilter(data,id,filterScale);
+      const data=makeDisplacementMap(rect.width,rect.height,radius,options.bezel??22,options.depth??16,options.ior??1.48,filterScale);
+      if(!svg)svg=createFilter(data,id,filterScale,options.dispersion??.12);
       else svg.map.setAttribute('href',data),svg.map.setAttributeNS('http://www.w3.org/1999/xlink','xlink:href',data);
       element.style.backdropFilter=`url("#${id}")`;
       element.style.webkitBackdropFilter=`url("#${id}")`;
