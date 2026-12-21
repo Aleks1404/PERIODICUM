@@ -207,7 +207,7 @@
 @media(max-width:720px){
  #nav-root .nav{height:68px!important;min-height:68px!important;bottom:calc(.65rem + env(safe-area-inset-bottom,0px))!important;padding:.28rem!important;border-radius:25px!important}
  #nav-root .nav-links{height:100%!important;gap:.15rem!important;padding:0!important;align-items:center!important}
- #nav-root .nav-link{flex:0 0 72px!important;min-width:72px!important;height:58px!important;min-height:58px!important;padding:.35rem .2rem!important;border-radius:21px!important;gap:.22rem!important;line-height:1.1!important}
+ #nav-root .nav-link{flex:0 0 72px!important;min-width:72px!important;height:59px!important;min-height:59px!important;padding:.35rem .2rem!important;border-radius:20.5px!important;gap:.22rem!important;line-height:1.1!important}
  #nav-root .nav-link[aria-current=page]{background:rgb(var(--fg-rgb)/.08)!important}
  #nav-root .nav-pill{display:none!important}
 }
