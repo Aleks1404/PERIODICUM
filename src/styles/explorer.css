@@ -7,3 +7,6 @@
 .revision-card{max-width:48rem}.revision-head{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}.revision-answer{color:var(--fg-2);line-height:1.65;min-height:3rem;margin:.8rem 0}.revision-actions{display:flex;gap:.5rem;flex-wrap:wrap}
 @media(max-width:950px){.explore-calc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.achievement-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){.explore-stage{height:52dvh;min-height:280px}.explore-calc-grid{grid-template-columns:1fr}.explore-scene-tabs{width:100%}.explore-scene-tabs .chip{flex:1 1 auto}.explore-controls>*{flex:1 1 auto}.explore-speed{flex:1 1 100%}.achievement-grid{grid-template-columns:1fr}.search-result{align-items:flex-start;flex-direction:column;gap:.2rem}.search-result span{text-align:left}}
+
+.explore-subcontrols{display:flex;gap:.3rem;flex-wrap:wrap;align-items:center}.explore-subcontrols[hidden]{display:none}.explore-subcontrols .chip[aria-pressed=true]{background:rgb(var(--fg-rgb)/.15);border-color:var(--fg-3)}
+@media(max-width:620px){.explore-subcontrols{flex:1 1 100%}.explore-subcontrols .chip{flex:1 1 auto}}
