@@ -114,3 +114,99 @@ a{color:inherit}
  .academy-hero{padding-top:.25rem}
 }
 @media(min-width:721px){main{padding-top:7.5rem}.nav{max-width:calc(100vw - 13rem)}}
+
+/* Liquid Glass refinement — concentrated on the floating control layer.
+   The content layer stays calm and opaque to preserve hierarchy and legibility. */
+:root{
+  --lg-blur:32px;
+  --lg-saturation:185%;
+  --lg-edge:rgb(255 255 255/.34);
+  --lg-sheen:rgb(255 255 255/.23);
+}
+:root[data-theme="dark"]{
+  --lg-surface:rgb(38 40 47/.48);
+  --lg-shadow:0 18px 54px -24px rgb(0 0 0/.72),0 4px 14px -8px rgb(0 0 0/.42);
+  --lg-inner:inset 0 1px 0 rgb(255 255 255/.28),inset 0 -1px 0 rgb(255 255 255/.045);
+  --lg-active:rgb(255 255 255/.17);
+}
+:root[data-theme="light"]{
+  --lg-surface:rgb(248 249 252/.56);
+  --lg-edge:rgb(255 255 255/.82);
+  --lg-sheen:rgb(255 255 255/.72);
+  --lg-shadow:0 18px 48px -25px rgb(20 25 40/.32),0 3px 12px -7px rgb(20 25 40/.18);
+  --lg-inner:inset 0 1px 0 rgb(255 255 255/.92),inset 0 -1px 0 rgb(255 255 255/.3);
+  --lg-active:rgb(255 255 255/.62);
+}
+/* Floating navigation: layered tint, optical edge, soft lens highlight and depth. */
+#nav-root .nav{
+  isolation:isolate;overflow:hidden;
+  background:
+    radial-gradient(120% 150% at 12% -45%,rgb(255 255 255/.30),transparent 52%),
+    radial-gradient(90% 130% at 100% 120%,rgb(130 160 220/.12),transparent 60%),
+    var(--lg-surface)!important;
+  border:1px solid var(--lg-edge)!important;
+  box-shadow:var(--lg-shadow),var(--lg-inner)!important;
+  -webkit-backdrop-filter:blur(var(--lg-blur)) saturate(var(--lg-saturation)) contrast(1.04)!important;
+  backdrop-filter:blur(var(--lg-blur)) saturate(var(--lg-saturation)) contrast(1.04)!important;
+  transition:box-shadow .35s var(--ease),background .35s ease,border-color .35s ease;
+}
+#nav-root .nav::before{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;border-radius:inherit;
+  background:
+    linear-gradient(155deg,rgb(255 255 255/.19),transparent 24%,transparent 68%,rgb(255 255 255/.055)),
+    radial-gradient(70% 100% at 50% 0%,rgb(255 255 255/.10),transparent 72%);
+  opacity:.9;
+}
+#nav-root .nav::after{
+  content:"";position:absolute;left:8%;right:8%;top:0;height:1px;z-index:0;pointer-events:none;
+  background:linear-gradient(90deg,transparent,rgb(255 255 255/.58),transparent);
+  filter:blur(.35px);opacity:.65;
+}
+#nav-root .nav-links{position:relative;z-index:1}
+#nav-root .nav-link{
+  position:relative;isolation:isolate;overflow:hidden;
+  transition:color .28s ease,background .32s ease,box-shadow .32s ease,transform .32s var(--ease)!important;
+}
+#nav-root .nav-link[aria-current="page"]{
+  background:
+    linear-gradient(145deg,rgb(255 255 255/.17),rgb(255 255 255/.035) 48%,rgb(0 0 0/.025)),
+    var(--lg-active)!important;
+  border:1px solid rgb(255 255 255/.23);
+  box-shadow:inset 0 1px 0 rgb(255 255 255/.34),inset 0 -1px 0 rgb(255 255 255/.07),0 2px 8px rgb(0 0 0/.08);
+}
+#nav-root .nav-link[aria-current="page"]::before{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;border-radius:inherit;
+  background:radial-gradient(80% 75% at 50% -12%,rgb(255 255 255/.30),transparent 72%);
+}
+#nav-root .nav-link:active{transform:scale(.965)!important}
+#nav-root .nav-link svg{filter:drop-shadow(0 1px 1px rgb(0 0 0/.12))}
+.nav-wallet-float{
+  background:
+    linear-gradient(145deg,rgb(255 255 255/.22),transparent 56%),
+    var(--lg-surface)!important;
+  border:1px solid var(--lg-edge)!important;
+  box-shadow:var(--lg-shadow),var(--lg-inner)!important;
+  -webkit-backdrop-filter:blur(26px) saturate(180%)!important;
+  backdrop-filter:blur(26px) saturate(180%)!important;
+}
+/* Transient controls may use glass; persistent reading surfaces deliberately do not. */
+.popover,.dropdown-menu,.select-menu,.tooltip,.floating-toolbar,
+[role="menu"],[role="listbox"]{
+  -webkit-backdrop-filter:blur(24px) saturate(175%);
+  backdrop-filter:blur(24px) saturate(175%);
+}
+.modal{
+  background:linear-gradient(145deg,rgb(255 255 255/.12),transparent 42%),var(--solid);
+  box-shadow:0 28px 90px -32px var(--shadow),inset 0 1px 0 var(--spec);
+}
+/* Respect reduced transparency and increased contrast preferences. */
+@media(prefers-reduced-transparency:reduce){
+  #nav-root .nav,.nav-wallet-float{background:var(--solid)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+}
+@media(prefers-reduced-motion:no-preference){
+  #nav-root .nav-link[aria-current="page"]{animation:lg-arrive .42s var(--ease) both}
+  @keyframes lg-arrive{0%{filter:brightness(1.16)}100%{filter:brightness(1)}}
+}
+@media(max-width:720px){
+  #nav-root .nav{--lg-blur:34px;border-radius:26px!important}
+}
