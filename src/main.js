@@ -18,7 +18,7 @@ register('minigames',lazy('Mini-Games',()=>import('./pages/minigames/index.js'))
 register('labor',lazy('Labor',()=>import('./pages/lab/index.js')));
 register('wissenswelt',lazy('Wissenswelt',()=>import('./pages/academy/index.js')));
 register('entdecken',lazy('Entdecken',()=>import('./pages/explorer/index.js')));
-register('einstellungen',settingsPage);
+register('einstellungen',settingsPage);\nregister('studio',lazy('Study Studio',()=>import('./pages/studio/index.js')));
 const nav=mountNav(document.getElementById('nav-root'));start(document.getElementById('main'),path=>nav.setActive(path));
 let raf=0;document.addEventListener('pointermove',e=>{if(raf)return;raf=requestAnimationFrame(()=>{raf=0;const g=e.target.closest?.('.glass');if(!g)return;const r=g.getBoundingClientRect();g.style.setProperty('--mx',`${e.clientX-r.left}px`);g.style.setProperty('--my',`${e.clientY-r.top}px`)})},{passive:true});
 document.addEventListener('pointerdown',e=>e.target.closest?.('.glass[data-glass~="interactive"]')?.classList.add('pressed'));addEventListener('pointerup',()=>document.querySelectorAll('.glass.pressed').forEach(n=>n.classList.remove('pressed')));
