@@ -75,7 +75,8 @@ export function createLiquidGlass(element,options={}){
       const rect=element.getBoundingClientRect();
       if(rect.width<2||rect.height<2)return;
       const radius=options.cornerRadius==='auto'?parseFloat(getComputedStyle(element).borderTopLeftRadius)||20:options.cornerRadius;
-      const filterScale=subtle?22:38;\n      const data=makeDisplacementMap(rect.width,rect.height,radius,options.bezel??22,options.depth??16,options.ior??1.48,options.dispersion??.12,filterScale);
+      const filterScale=subtle?22:38;
+      const data=makeDisplacementMap(rect.width,rect.height,radius,options.bezel??22,options.depth??16,options.ior??1.48,options.dispersion??.12,filterScale);
       if(!svg)svg=createFilter(data,id,filterScale);
       else svg.map.setAttribute('href',data),svg.map.setAttributeNS('http://www.w3.org/1999/xlink','xlink:href',data);
       element.style.backdropFilter=`url("#${id}")`;
