@@ -172,3 +172,14 @@
   .nav { overflow:visible; }
   .nav-links { max-width:min(74vw,1050px); }
 }
+
+/* Final mobile layout: reserve space for the Android browser/system bars. */
+@media (max-width:720px) {
+  #nav-root { position:relative; z-index:100; }
+  #nav-root .nav { position:fixed !important; top:auto !important; left:50% !important; bottom:calc(env(safe-area-inset-bottom,0px) + 1.4rem) !important; transform:translateX(-50%) !important; width:calc(100vw - 1rem) !important; max-width:calc(100vw - 1rem) !important; height:74px !important; min-height:74px !important; padding:.3rem !important; overflow:hidden !important; justify-content:flex-start !important; box-sizing:border-box !important; }
+  #nav-root .nav-links { display:flex !important; flex:1 1 100% !important; width:100% !important; max-width:100% !important; min-width:0 !important; height:100% !important; justify-content:flex-start !important; align-items:stretch !important; overflow-x:auto !important; overflow-y:hidden !important; scrollbar-width:none !important; -webkit-overflow-scrolling:touch; padding-bottom:2px; }
+  #nav-root .nav-links::-webkit-scrollbar { display:none !important; }
+  #nav-root .nav-link { flex:0 0 auto !important; min-width:74px !important; max-width:none !important; height:64px !important; min-height:64px !important; padding:.35rem .5rem !important; justify-content:center !important; white-space:nowrap !important; font-size:.66rem !important; }
+  #nav-root .nav-wallet { min-width:104px !important; color:var(--fg) !important; }
+  main#main { padding-bottom:calc(11rem + env(safe-area-inset-bottom,0px)) !important; }
+}
