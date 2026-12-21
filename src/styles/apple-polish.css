@@ -210,3 +210,14 @@ a{color:inherit}
 @media(max-width:720px){
   #nav-root .nav{--lg-blur:34px;border-radius:26px!important}
 }
+
+
+/* liquidGL renders the refracted page into a WebGPU/WebGL canvas.
+   Transparent targets let the lens sit beneath their real DOM content. */
+#nav-root .nav,
+#nav-root .nav-wallet-float{
+  isolation:auto!important;
+  background:transparent;
+  -webkit-backdrop-filter:none;
+  backdrop-filter:none;
+}

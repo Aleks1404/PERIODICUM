@@ -5,7 +5,7 @@ import './styles/pages.css';
 import './styles/academy.css';
 import './styles/explorer.css';
 import './styles/apple-polish.css';
-import { createLiquidGlass, supportsRefraction } from './glass/liquid-glass.ts';
+import liquidGL from './vendor/liquidGL.js';
 import { apply } from './services/settings.js';
 import { register, start } from './app/router.js';
 import { mountNav } from './components/navigation/nav.js';
@@ -23,8 +23,29 @@ register('entdecken',lazy('Entdecken',()=>import('./pages/explorer/index.js')));
 register('einstellungen',settingsPage);
 register('studio',lazy('Study Studio',()=>import('./pages/studio/index.js')));
 const navRoot=document.getElementById('nav-root');const nav=mountNav(navRoot);start(document.getElementById('main'),path=>nav.setActive(path));
-// Real, compositor-rendered backdrop refraction on Chromium; native blur fallback elsewhere.
-const mountPhysicalGlass=()=>{const shell=navRoot.querySelector('.nav');const wallet=navRoot.querySelector('.nav-wallet-float');if(!shell||shell.dataset.physicalGlass)return;shell.dataset.physicalGlass='true';const glass=createLiquidGlass(shell,{radius:25,rim:1.1,blur:1.2,reflect:true,promote:'main'});if(wallet)createLiquidGlass(wallet,{radius:999,rim:.85,blur:1,reflect:true,promote:false});document.documentElement.dataset.liveRefraction=supportsRefraction?'true':'fallback'};requestAnimationFrame(mountPhysicalGlass);
+// WebGPU/WebGL liquid glass for the two floating control surfaces.
+const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const physicalGlass=liquidGL({
+  engine:'auto',
+  snapshot:'body',
+  target:'#nav-root .nav, #nav-root .nav-wallet-float',
+  resolution:1.35,
+  refraction:0.014,
+  aberration:0.006,
+  bevelDepth:0.095,
+  bevelWidth:0.17,
+  frost:0.7,
+  shadow:true,
+  specular:!reducedMotion,
+  reveal:'fade',
+  tilt:false,
+  interaction:reducedMotion?'none':'fluid',
+  interactionStrength:0.24,
+  interactionRadius:0.3,
+  interactionViscosity:0.78,
+  on:{init(){document.documentElement.dataset.liquidGlass='ready'}}
+});
+if(physicalGlass)document.documentElement.dataset.liquidGlass='loading';
 let raf=0;document.addEventListener('pointermove',e=>{if(raf)return;raf=requestAnimationFrame(()=>{raf=0;const g=e.target.closest?.('.glass');if(!g)return;const r=g.getBoundingClientRect();g.style.setProperty('--mx',`${e.clientX-r.left}px`);g.style.setProperty('--my',`${e.clientY-r.top}px`)})},{passive:true});
 document.addEventListener('pointerdown',e=>e.target.closest?.('.glass[data-glass~="interactive"]')?.classList.add('pressed'));addEventListener('pointerup',()=>document.querySelectorAll('.glass.pressed').forEach(n=>n.classList.remove('pressed')));
 if('serviceWorker'in navigator&&location.protocol!=='file:')addEventListener('load',()=>navigator.serviceWorker.register(import.meta.env.BASE_URL+'sw.js').catch(()=>{}));
