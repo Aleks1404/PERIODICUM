@@ -14,6 +14,7 @@ import * as quiz from './pages/quiz/index.js';
 import * as rewards from './pages/rewards/index.js';
 const lazy=(title,load)=>({title,render(root){let dead=false,cleanup;load().then(m=>{if(!dead)cleanup=m.render(root)}).catch(()=>root.append(Object.assign(document.createElement('p'),{className:'note',textContent:'Dieses Modul konnte nicht geladen werden. Bitte Seite neu laden.'})));return()=>{dead=true;cleanup?.()}}});
 apply();register('',home);register('periodensystem',table);register('quiz',quiz);register('belohnungen',rewards);
+register('minigames',lazy('Mini-Games',()=>import('./pages/minigames/index.js')));
 register('labor',lazy('Labor',()=>import('./pages/lab/index.js')));
 register('wissenswelt',lazy('Wissenswelt',()=>import('./pages/academy/index.js')));
 register('entdecken',lazy('Entdecken',()=>import('./pages/explorer/index.js')));
