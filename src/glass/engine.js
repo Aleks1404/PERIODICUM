@@ -92,15 +92,15 @@ export function createLiquidGlass(element,options={}){
       const data=makeDisplacementMap(rect.width,rect.height,radius,options.bezel??22,options.depth??16,options.ior??1.48,filterScale);
       if(!svg)svg=createFilter(data,id,filterScale,options.dispersion??.12);
       else svg.map.setAttribute('href',data),svg.map.setAttributeNS('http://www.w3.org/1999/xlink','xlink:href',data);
-      element.style.backdropFilter=`url("#${id}")`;
-      element.style.webkitBackdropFilter=`url("#${id}")`;
+      element.style.setProperty("backdrop-filter",`url("#${id}")`,"important");
+      element.style.setProperty("-webkit-backdrop-filter",`url("#${id}")`,"important");
     };
     scheduleResize=()=>{clearTimeout(timer);timer=setTimeout(render,80)};
     observer=new ResizeObserver(scheduleResize);observer.observe(element);window.addEventListener('resize',scheduleResize,{passive:true});render();
   }else{
     // Never fake refraction with blur: unsupported compositors receive clear,
     // lightly tinted glass and a crisp optical rim instead.
-    element.style.backdropFilter='none';element.style.webkitBackdropFilter='none';
+    element.style.setProperty('backdrop-filter','none','important');element.style.setProperty('-webkit-backdrop-filter','none','important');
   }
   return handle;
 }
