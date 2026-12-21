@@ -31,11 +31,11 @@ main { width: min(100% - 2rem, 1180px); margin: 0 auto; padding: 6.5rem 0 8rem; 
 .lede { color: var(--fg-2); font-size: clamp(1rem, 2.2vw, 1.2rem); max-width: 38rem; }
 
 /* Buttons */
-.btn { display: inline-flex; align-items: center; gap: .5rem; padding: .75rem 1.3rem; border-radius: 99px; font-weight: 600; min-height: 44px; transition: transform .25s var(--ease), background .25s, opacity .25s; }
+.btn { display: inline-flex; align-items: center; gap: .5rem; padding: .75rem 1.3rem; border-radius: var(--radius); font-weight: 600; min-height: 44px; transition: transform .25s var(--ease), background .25s, opacity .25s; }
 .btn:active { transform: scale(.96); }
 .btn-solid { background: var(--fg); color: var(--bg); }
 .btn-solid:hover { opacity: .85; }
-.btn-ghost { --r: 99px; }
+.btn-ghost { --r: var(--radius); }
 .btn[disabled] { opacity: .4; cursor: not-allowed; }
 .chip { padding: .4rem .85rem; border-radius: 99px; font-size: .8rem; border: 1px solid var(--line); color: var(--fg-2); min-height: 34px; transition: all .2s; }
 .chip[aria-pressed="true"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
