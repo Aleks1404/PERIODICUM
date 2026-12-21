@@ -157,3 +157,18 @@
 .memory-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.65rem}.memory-card{min-height:105px;border:1px solid var(--line);border-radius:var(--r-m);font-size:1.05rem;font-weight:650;overflow-wrap:anywhere;transition:all .25s}.memory-card.hidden{font-size:1.8rem;color:var(--fg-3);background:rgb(var(--fg-rgb)/.05)}.memory-card.revealed{background:rgb(120 201 189 / .12);border-color:rgb(120 201 189 / .45)}
 .game-finish{max-width:650px;margin:2rem auto;padding:clamp(1.5rem,5vw,3rem);border-radius:var(--r-l);display:grid;gap:1rem;text-align:center;justify-items:center}.game-finish h1{font-size:clamp(2.5rem,7vw,4rem)}.game-score{font-size:clamp(3.5rem,12vw,6rem);font-weight:750;letter-spacing:-.08em}.coin-wallet{display:flex;align-items:center;gap:1rem;padding:1rem 1.2rem;border-radius:var(--r-m);margin:1rem 0}.coin-wallet strong,.coin-wallet small{display:block}.coin-wallet small{font-size:.75rem;color:var(--fg-3)}.coin-symbol{font-size:2rem;color:#c9a95c}.coin-shop{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.7rem;margin-top:1rem}.shop-item{padding:1rem;border-radius:var(--r-m);display:grid;gap:.5rem;align-content:start}.shop-item strong{font-size:.9rem}.shop-item p{font-size:.75rem;color:var(--fg-2);line-height:1.45}.shop-mark{font-size:1.7rem;color:#c9a95c}.shop-cost{font:650 .76rem var(--mono);color:var(--fg-2)}.shop-item .btn{justify-content:center;margin-top:.3rem}.shop-item.owned{border-color:rgb(120 201 189 / .32)}.equipped-title{display:inline-block;margin-top:.8rem;color:#c9a95c;font:650 .7rem var(--mono);letter-spacing:.13em}.reward-hero.has-orbit{border-color:rgb(120 201 189 / .5);box-shadow:inset 0 0 0 2px rgb(120 201 189 / .16),0 30px 70px -48px var(--shadow)}.reward-hero.has-prism{background:linear-gradient(125deg,rgb(130 115 220 / .14),rgb(120 201 189 / .12),transparent 75%)}
 @media(max-width:520px){.game-answers{grid-template-columns:1fr 1fr}.game-answer{min-height:64px;font-size:1.15rem}.memory-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.memory-card{min-height:86px;font-size:.9rem}.game-play-head{flex-wrap:wrap}}
+
+/* Mobile navigation hardening: keep the complete bar above browser/system UI. */
+@media (max-width:720px) {
+  header#nav-root { position:relative; z-index:60; }
+  .nav { position:fixed; left:50%; right:auto; bottom:calc(1.25rem + env(safe-area-inset-bottom,0px)); top:auto; width:calc(100vw - 1rem); max-width:calc(100vw - 1rem); min-height:68px; height:68px; padding:.35rem; overflow:hidden; transform:translateX(-50%); justify-content:flex-start; align-items:stretch; }
+  .nav-links { display:flex; flex:1 1 auto; width:100%; height:100%; min-width:0; align-items:stretch; justify-content:flex-start; overflow-x:auto; overflow-y:hidden; scrollbar-width:none; -webkit-overflow-scrolling:touch; overscroll-behavior-x:contain; gap:.12rem; }
+  .nav-links::-webkit-scrollbar { display:none; }
+  .nav-link { flex:0 0 auto; min-width:70px; min-height:58px; height:58px; padding:.45rem .55rem; justify-content:center; align-items:center; white-space:nowrap; line-height:1.15; }
+  .nav-pill { height:58px; }
+  main { padding-bottom:calc(9rem + env(safe-area-inset-bottom,0px)); }
+}
+@media (min-width:721px) {
+  .nav { overflow:visible; }
+  .nav-links { max-width:min(74vw,1050px); }
+}
