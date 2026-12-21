@@ -1,36 +1,6 @@
-/* PERIODICUM uses the human-authored liquid-gl engine for actual GPU refraction.
-   These rules intentionally remove every blur-based/frosted fallback. */
-#nav-root .nav.periodicum-liquid-nav,
-.nav-wallet-float.periodicum-liquid-wallet{
-  background:transparent!important;
-  background-image:none!important;
-  border-color:transparent!important;
-  box-shadow:none!important;
-  -webkit-backdrop-filter:none!important;
-  backdrop-filter:none!important;
-}
-#nav-root .nav.periodicum-liquid-nav::before,
-#nav-root .nav.periodicum-liquid-nav::after,
-.nav-wallet-float.periodicum-liquid-wallet::before,
-.nav-wallet-float.periodicum-liquid-wallet::after{display:none!important}
-#nav-root .nav.periodicum-liquid-nav,
-.nav-wallet-float.periodicum-liquid-wallet{isolation:isolate}
-#nav-root .nav.periodicum-liquid-nav .nav-links,
-#nav-root .nav.periodicum-liquid-nav .nav-brand,
-.nav-wallet-float.periodicum-liquid-wallet>*{position:relative;z-index:2}
-#nav-root .nav-link[aria-current="page"]{
-  background:rgb(255 255 255/.105)!important;
-  border:1px solid rgb(255 255 255/.16);
-  box-shadow:inset 0 1px 0 rgb(255 255 255/.22),0 1px 5px rgb(0 0 0/.08);
-}
-:root[data-theme="light"] #nav-root .nav-link[aria-current="page"]{
-  background:rgb(255 255 255/.42)!important;
-  border-color:rgb(255 255 255/.68);
-  box-shadow:inset 0 1px 0 #fff,0 1px 5px rgb(0 0 0/.06);
-}
-/* If the GPU is unavailable, stay clear rather than silently becoming frosted. */
-#nav-root .nav.periodicum-liquid-nav,
-.nav-wallet-float.periodicum-liquid-wallet{
-  -webkit-backdrop-filter:none!important;
-  backdrop-filter:none!important;
+/* The live-DOM renderer sets backdrop-filter inline. Do not override it here. */
+#nav-root .nav.tg-liquid-glass,
+.nav-wallet-float.tg-liquid-glass{
+  overflow:hidden;
+  isolation:isolate;
 }
