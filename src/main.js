@@ -6,6 +6,7 @@ import './styles/academy.css';
 import './styles/explorer.css';
 import './styles/apple-polish.css';
 import './styles/liquid-glass.css';
+import './styles/depth.css';
 import { apply } from './services/settings.js';
 import { register, start } from './app/router.js';
 import { mountNav } from './components/navigation/nav.js';

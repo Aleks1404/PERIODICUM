@@ -1,0 +1,242 @@
+/* PERIODICUM — depth, atmosphere and tactile interaction.
+   Keep the interface restrained: depth comes from lighting, layering and motion,
+   not from stacking heavy blur on every surface. */
+:root{
+  --surface-shadow:0 2px 5px rgb(0 0 0/.035),0 12px 28px -20px var(--shadow);
+  --surface-shadow-raised:0 3px 8px rgb(0 0 0/.045),0 22px 48px -26px var(--shadow);
+  --surface-inset:inset 0 1px 0 var(--spec),inset 0 -1px 0 rgb(var(--fg-rgb)/.025);
+  --accent-teal:120 201 189;
+  --accent-blue:126 165 235;
+  --accent-violet:164 145 235;
+  --accent-amber:207 174 111;
+}
+:root[data-theme="dark"]{
+  --ambient-a:rgba(95,125,170,.15);
+  --ambient-b:rgba(95,175,160,.09);
+  --ambient-c:rgba(135,112,190,.09);
+  --surface-top:#22242a;
+  --surface-bottom:#191a1f;
+}
+:root[data-theme="light"]{
+  --ambient-a:rgba(120,155,205,.16);
+  --ambient-b:rgba(105,185,170,.12);
+  --ambient-c:rgba(165,145,215,.10);
+  --surface-top:#fff;
+  --surface-bottom:#f7f8fa;
+}
+/* A more dimensional canvas gives the clear glass something interesting to refract. */
+body{
+  background:
+    radial-gradient(ellipse 75% 48% at 8% -8%,var(--ambient-a),transparent 72%),
+    radial-gradient(ellipse 55% 42% at 100% 42%,var(--ambient-b),transparent 74%),
+    radial-gradient(ellipse 60% 48% at 48% 110%,var(--ambient-c),transparent 72%),
+    var(--bg);
+  background-attachment:fixed;
+}
+.ambient{
+  opacity:.72;
+  background:
+    radial-gradient(ellipse 38rem 30rem at 13% 8%,var(--ambient-a),transparent 72%),
+    radial-gradient(ellipse 32rem 38rem at 94% 76%,var(--ambient-b),transparent 72%),
+    radial-gradient(ellipse 26rem 25rem at 58% 48%,var(--ambient-c),transparent 74%);
+}
+/* A layered, softly lit hero — orbital geometry rather than a flat decorative blob. */
+.hero{
+  isolation:isolate;
+  overflow:visible;
+  min-height:clamp(390px,48vw,560px);
+  padding-block:clamp(3rem,8vw,6.5rem);
+}
+.hero:before{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  right:clamp(0px,4vw,48px);
+  top:50%;
+  width:clamp(230px,34vw,420px);
+  aspect-ratio:1;
+  transform:translateY(-50%) rotate(-24deg);
+  border-radius:50%;
+  border:1px solid rgb(var(--fg-rgb)/.12);
+  background:
+    radial-gradient(ellipse at 50% 50%,transparent 0 27%,rgb(var(--fg-rgb)/.10) 27.2% 27.5%,transparent 27.8% 48%,rgb(var(--fg-rgb)/.12) 48.2% 48.5%,transparent 48.8%),
+    radial-gradient(circle at 50% 50%,rgb(var(--fg-rgb)/.035),transparent 65%);
+  box-shadow:inset 0 0 55px rgb(var(--fg-rgb)/.035),0 25px 90px -65px var(--shadow);
+  pointer-events:none;
+  animation:heroOrbit 28s linear infinite;
+}
+.hero:after{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  right:clamp(76px,13vw,160px);
+  top:50%;
+  width:clamp(86px,11vw,138px);
+  aspect-ratio:1;
+  transform:translateY(-50%);
+  border-radius:50%;
+  background:
+    radial-gradient(circle at 31% 25%,rgb(255 255 255/.9),transparent 9%),
+    radial-gradient(circle at 35% 30%,rgb(167 221 221/.85),transparent 28%),
+    radial-gradient(circle at 68% 70%,rgb(89 125 178/.55),transparent 58%),
+    radial-gradient(circle at 38% 35%,#9fb5cf,#536a8b 72%,#29394f);
+  box-shadow:inset -16px -20px 34px rgb(0 0 0/.32),inset 7px 8px 18px rgb(255 255 255/.35),0 24px 58px -22px rgb(40 70 110/.55);
+  pointer-events:none;
+  animation:heroFloat 8s ease-in-out infinite alternate;
+}
+@keyframes heroOrbit{to{rotate:360deg}}
+@keyframes heroFloat{to{translate:0 -12px;scale:1.045}}
+.hero h1,.hero .eyebrow,.hero .lede,.hero-actions{position:relative;z-index:1}
+.hero .lede{max-width:42rem}
+.hero-actions{gap:.7rem}
+.hero-actions .btn{box-shadow:0 5px 16px -12px var(--shadow),inset 0 1px 0 var(--spec)}
+.hero-actions .btn-solid{
+  background:linear-gradient(180deg,rgb(var(--fg-rgb)/.96),rgb(var(--fg-rgb)/.84));
+  box-shadow:0 8px 22px -12px var(--shadow),inset 0 1px 0 rgb(255 255 255/.28);
+}
+/* Surfaces have a top light, a soft lower shadow and a small hover response. */
+.glass,.card,.feat,.mode-card,.setting,.studio-panel,.academy-lesson,.academy-sim-card,
+.formula-card,.game-card,.shop-item,.studio-info,.studio-stats,.gl-panel,.prop{
+  box-shadow:var(--surface-shadow),var(--surface-inset);
+}
+.glass[data-glass~="interactive"],.feat,.mode-card,.game-card,.shop-item{
+  transform:translateZ(0);
+  transition:
+    transform .34s cubic-bezier(.2,.8,.2,1),
+    box-shadow .34s ease,
+    border-color .28s ease,
+    background .28s ease;
+}
+.glass[data-glass~="interactive"]:hover,.feat:hover,.mode-card:hover,.game-card:hover,.shop-item:hover{
+  transform:translateY(-5px) scale(1.008);
+  box-shadow:var(--surface-shadow-raised),inset 0 1px 0 var(--spec);
+}
+.glass[data-glass~="interactive"]:active,.feat:active,.mode-card:active,.game-card:active,.shop-item:active{
+  transform:translateY(-1px) scale(.99);
+  transition-duration:.12s;
+}
+/* Cards carry a restrained accent so the grid reads as a set of destinations. */
+.feat-grid{counter-reset:feature;gap:clamp(.8rem,1.5vw,1.15rem)}
+.feat{
+  counter-increment:feature;
+  overflow:hidden;
+  min-height:168px;
+  padding:clamp(1.2rem,2vw,1.65rem);
+  background:
+    radial-gradient(ellipse 90% 95% at 100% 0%,var(--feature-glow,transparent),transparent 72%),
+    linear-gradient(155deg,var(--surface-top),var(--surface-bottom));
+  border:1px solid var(--line);
+  box-shadow:var(--surface-shadow),var(--surface-inset);
+}
+.feat:before{
+  content:"0" counter(feature);
+  position:absolute;
+  top:1.15rem;
+  right:1.25rem;
+  color:rgb(var(--fg-rgb)/.27);
+  font:600 .68rem/1 var(--mono);
+  letter-spacing:.12em;
+}
+.feat:after{
+  content:"";
+  position:absolute;
+  right:-2.2rem;
+  bottom:-3.1rem;
+  width:8rem;
+  height:8rem;
+  border-radius:50%;
+  background:var(--feature-glow,transparent);
+  filter:blur(24px);
+  opacity:.7;
+  pointer-events:none;
+  transition:transform .5s ease,opacity .4s ease;
+}
+.feat:hover:after{transform:scale(1.35);opacity:1}
+.feat:nth-child(4n+1){--feature-glow:rgb(var(--accent-teal)/.16)}
+.feat:nth-child(4n+2){--feature-glow:rgb(var(--accent-blue)/.16)}
+.feat:nth-child(4n+3){--feature-glow:rgb(var(--accent-violet)/.17)}
+.feat:nth-child(4n){--feature-glow:rgb(var(--accent-amber)/.15)}
+.feat strong,.feat .note{position:relative;z-index:1}
+.feat strong{font-size:1.12rem;letter-spacing:-.03em}
+.feat .note{max-width:34ch;line-height:1.55}
+/* The two home panels should feel like featured widgets, not plain rectangles. */
+.home-grid>.card{
+  position:relative;
+  overflow:hidden;
+  background:
+    radial-gradient(ellipse at 100% 0%,rgb(var(--accent-teal)/.11),transparent 55%),
+    linear-gradient(155deg,var(--surface-top),var(--surface-bottom));
+  border:1px solid var(--line);
+  box-shadow:var(--surface-shadow-raised),var(--surface-inset);
+}
+.home-grid>.card:first-child .eod-sym{
+  display:inline-block;
+  background:linear-gradient(145deg,var(--fg),rgb(var(--accent-teal)/.75));
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+  filter:drop-shadow(0 10px 18px rgb(var(--accent-teal)/.14));
+}
+.mini-pt button{
+  border:1px solid rgb(var(--fg-rgb)/.055);
+  box-shadow:inset 0 1px 0 rgb(255 255 255/.08);
+}
+.mini-pt button:hover,.mini-pt button:focus-visible{
+  box-shadow:0 7px 18px -5px var(--shadow),inset 0 1px 0 rgb(255 255 255/.35);
+}
+/* Make controls feel pressed, not simply recolored. */
+.btn,.chip,.icon-btn,.ans,.game-answer,.memory-card,.nav-link{
+  transition-timing-function:cubic-bezier(.2,.8,.2,1);
+}
+.btn:hover,.icon-btn:hover,.game-answer:hover,.memory-card:hover{
+  box-shadow:0 8px 22px -15px var(--shadow),inset 0 1px 0 var(--spec);
+}
+.btn:active,.icon-btn:active,.chip:active,.ans:active,.game-answer:active,.memory-card:active{
+  transform:scale(.965);
+}
+.btn-solid{box-shadow:0 7px 20px -12px var(--shadow),inset 0 1px 0 rgb(255 255 255/.22)}
+.btn-solid:hover{opacity:1;filter:brightness(1.08)}
+/* Give interactive learning canvases a physical stage. */
+.gl-stage,.academy-scene,.explore-stage{
+  position:relative;
+  overflow:hidden;
+  box-shadow:inset 0 1px 0 rgb(255 255 255/.12),0 24px 60px -38px var(--shadow);
+}
+.gl-stage:after,.academy-scene:after,.explore-stage:after{
+  content:"";
+  position:absolute;
+  inset:0;
+  border-radius:inherit;
+  pointer-events:none;
+  background:linear-gradient(135deg,rgb(255 255 255/.09),transparent 24% 72%,rgb(0 0 0/.035));
+  box-shadow:inset 0 0 0 1px rgb(var(--fg-rgb)/.035);
+}
+.q-card,.game-question,.studio-flashcard{
+  background:
+    radial-gradient(ellipse at 50% 0%,rgb(var(--accent-blue)/.10),transparent 60%),
+    linear-gradient(155deg,var(--surface-top),var(--surface-bottom));
+  box-shadow:var(--surface-shadow-raised),var(--surface-inset);
+}
+.quiz-hud,.game-play-head,.coin-wallet,.studio-stats{
+  box-shadow:var(--surface-shadow),var(--surface-inset);
+}
+/* Page transitions use a short depth cue, not a long fade. */
+.page-enter{transform-origin:50% 12%;animation:depthEnter .38s cubic-bezier(.2,.8,.2,1) both}
+@keyframes depthEnter{from{opacity:0;transform:translateY(10px) scale(.992);filter:blur(2px)}to{opacity:1;transform:none;filter:none}}
+@media(max-width:720px){
+  .hero{min-height:0;padding:2.5rem 0 2.2rem}
+  .hero:before{width:clamp(190px,58vw,270px);right:-5%;top:22%;opacity:.72}
+  .hero:after{width:76px;right:22%;top:22%}
+  .feat{min-height:150px}
+}
+@media(max-width:560px){
+  .hero:before{right:-13%;top:15%;opacity:.45}
+  .hero:after{right:13%;top:15%;opacity:.65}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero:before,.hero:after{animation:none}
+  .glass[data-glass~="interactive"],.feat,.mode-card,.game-card,.shop-item{transition:none}
+}
+@media(prefers-reduced-transparency:reduce){
+  .feat,.home-grid>.card,.q-card,.game-question,.studio-flashcard{background:var(--solid)}
+}
