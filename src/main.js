@@ -48,12 +48,13 @@ const mountLiquidGlass=async()=>{
     border:false,
     parameters:{
       radius:radiusFor(element),
-      thickness:11,
+      // Clear optical glass: preserve backdrop detail and let refraction do the work.
+      thickness:8,
       refractiveIndex:1.5,
-      refractionIntensity:.75,
-      blurRadius:6,
-      tint:[.112,.112,.112],
-      tintAlpha:.52
+      refractionIntensity:1.08,
+      blurRadius:0,
+      tint:[1,1,1],
+      tintAlpha:.025
     }
   });
   const instances=await Promise.all([
